@@ -10,3 +10,7 @@
 	path = repolar/pixelfx
 	url = https://github.com/patch-gg/pixelfx.git
 	shallow = true
+[submodule "repolar/video-shotcraft"]
+	path = repolar/video-shotcraft
+	url = https://github.com/Vincentwei1021/video-shotcraft.git
+	shallow = true

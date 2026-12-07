@@ -43,6 +43,17 @@ Each card: what it does, when to use it, what it needs, where to start. Agents: 
 - **Kullanım:** `node tools/render.mjs fire/torch --gif` (ya da `--mp4`, `--sheet`); renk: `--opts '{"palette": ["#102","#215","#43a","#8cf","#cff","#fff"]}'`; yeni efekt: `node tools/new.mjs <kategori>/<ad>` → `render.mjs` → `check.mjs`.
 - **Lisans:** MIT (kod ve efektler, ticari kullanım dahil). İstisna: `gallery/fonts` içindeki Patch Pixel fontu MIT kapsamında değil (`NOTICE.md`).
 
+### video-shotcraft
+- **Kaynak:** https://github.com/Vincentwei1021/video-shotcraft
+- **Klasör:** `repolar/video-shotcraft`
+- **Ne yapar:** Bir ürünün / web sitesinin / uygulamanın gerçek sayfa ekran görüntülerinden sinematik tanıtım filmi yapar. Remotion (React ile video) kullanır; video üretici yapay zeka değil, her kare kodla çizilir. 124 hazır "çekim kartı" (150 çekim, 10 kategori), hazır "Ink Press" tanıtım şablonu, müziğe göre kurgu (beat sync), Freesound'dan ses efekti seçimi, kare kare kontrol. Teslimden sonra tarayıcıda CapCut benzeri düzenleyici (Motion Workbench) açar; isteğe bağlı JianYing (CapCut CN) taslağı ve sosyal medyaya yayın.
+- **Çıktı:** MP4 1920×1080, 30 fps, müzik ve ses efektli + filmin tam Remotion kaynak kodu.
+- **Ne zaman:** ürün / uygulama / site / proje tanıtım videosu, lansman filmi, GitHub reposu için tanıtım, arayüz ekranlarıyla anlatılan video, tek bir sinematik çekim (ör. ürün kartı yakın planı). / product promo, launch film, app or website demo video, single shot effect.
+- **Ne zaman değil:** hikâyeli, stilli kısa film (→ lemo-opuscar), matematik anlatımı (→ manim), piksel art efekt (→ pixelfx). Hazır videoya sadece ses efekti eklemek ise bu repo onu da yapar.
+- **İhtiyaç:** Node.js + npm, ffmpeg/ffprobe; uv sadece müzik vuruş analizi için; puppeteer sayfa yakalama için (kendisi kurar). Freesound için API anahtarı gerekmez. Başsız Linux'ta: `--concurrency=1` ve `--browser-executable=<chrome-headless-shell yolu>` (README "Headless Linux / CI notes").
+- **Başlangıç:** ajanlar için `repolar/video-shotcraft/SKILL.md` (çoğu Çince) → iş akışı `references/pipeline.md`; şablon `template/TEMPLATE.md`; çekim kartları `references/shots/`. İnsan için Türkçe README: `README_TR.md`. Galeri: https://vincentwei1021.github.io/video-shotcraft/
+- **Lisans:** Apache-2.0.
+
 ---
 
 ## Araçlar (submodule yok, kendi kendine kurulur)
