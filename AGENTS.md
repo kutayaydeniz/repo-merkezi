@@ -12,6 +12,7 @@ The owner (Kutay) writes in Turkish. Answer in Turkish unless asked otherwise.
    ```
    git submodule update --init --depth 1 repolar/<name>
    ```
+   A themed repository sits one level deeper (`repolar/blender/<name>`): use the folder its card gives.
    If you can't run git (a chat with no shell), read the files on GitHub instead: the URL is in the catalog card. You can read the guides that way, but you can't run the tool.
 4. **Follow that repository's own instructions.** Open its `AGENTS.md` (or `CLAUDE.md`, then `README.md`) and do what it says. Its rules win over this file for work inside it.
 5. **Never write into `repolar/`.** Source repositories are read-only references. Put the user's work in a project folder **outside** this hub (or in the project repository the user names), never in a submodule and never committed to this hub.
