@@ -58,11 +58,16 @@ Each card: what it does, when to use it, what it needs, where to start. Agents: 
 
 ## Araçlar (submodule yok, kendi kendine kurulur)
 
-### HyperFrames
-- **Ne yapar:** HTML + CSS + GSAP ile yazılmış animasyonları MP4'e render eden komut satırı aracı. scenes.design'daki hazır motion graphics prompt'ları bununla render edilir.
-- **Ne zaman:** scenes.design'dan alınmış bir sahne prompt'u ya da HTML/GSAP animasyonu video olacaksa.
-- **Kullanım:** `npx hyperframes render` (npm paketi, klonlamaya gerek yok).
-- **Kaynak:** https://scenes.design
+### HyperFrames (HeyGen)
+- **Kaynak:** https://github.com/heygen-com/hyperframes · dokümantasyon https://hyperframes.heygen.com
+- **Ne yapar:** HTML, CSS, JavaScript, medya ve GSAP animasyonlarını deterministik MP4'e çeviren açık kaynak video çerçevesi. Remotion'a benzer ama React yerine düz HTML. Üç kullanım: (1) **HyperFrames Studio** masaüstü uygulaması (Mac/Windows/Linux, ücretsiz plan): önizleme + zaman çizelgesi + ses katmanları, yazarak / göstererek / çizerek düzenleme, içinde bilgisayardaki ajan çalışır (Claude Code, Codex, OpenCode…); (2) kodlama ajanı skill'leri; (3) Claude sohbet bağlayıcısı "HyperFrames by HeyGen".
+- **Ne zaman:** bir videoyu Claude'la üretip **görerek elle düzenlemek** (stüdyo, timeline, ses ayarı); scenes.design sahne prompt'ları; HTML/GSAP animasyonunu videoya çevirmek; kendi çekimlerine altyazı, müzik, metin; ürün demosu, lansman, açıklayıcı video.
+- **Ne zaman değil:** React/Remotion projesi (→ video-shotcraft), matematik anlatımı (→ manim).
+- **İhtiyaç:** CLI için Node.js 22.19+ ve FFmpeg. Studio uygulaması ücretsiz HeyGen hesabıyla giriş ister. Ücretsiz plan: yerel export sınırsız, AI seslendirme / altyazı / müzik / efekt, ayda 3 AI video klip; bulut export yok. Pro ($25/ay) üst modeller + kredi. Ajan ücreti ajanın kendi hesabından (Claude Code → Claude aboneliği).
+- **Kullanım (CLI):** `npx hyperframes init <ad>` → `npx hyperframes preview` (tarayıcıda editör: canvas, timeline, keyframe) → `npx hyperframes render`. Ajan skill'leri: `npx hyperframes skills update`. Projeyi Studio'ya vermek: `npx hyperframes open` (şimdilik Mac) ya da uygulamada **File > Open Folder** / **Import projects**; geri dönüşte `npx hyperframes catch-up`.
+- **Başlangıç:** repodaki `AGENTS.md`, `docs/quickstart.mdx`, `docs/studio-app/`.
+- **Lisans:** Apache-2.0 (ticari kullanım dahil).
+- **İlgili:** https://scenes.design (HyperFrames için hazır sahne prompt'ları).
 
 ---
 
