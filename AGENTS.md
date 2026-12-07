@@ -18,7 +18,7 @@ The owner (Kutay) writes in Turkish. Answer in Turkish unless asked otherwise.
 
 ## Adding a repository (when the owner asks)
 
-1. `git submodule add --depth 1 <url> repolar/<short-name>` and `git config -f .gitmodules submodule.repolar/<short-name>.shallow true`
+1. `git submodule add --depth 1 <url> repolar/<short-name>` and `git config -f .gitmodules submodule.repolar/<short-name>.shallow true`. Repositories that belong to a theme with its own catalog section live in a theme folder, e.g. `repolar/blender/<short-name>`; use the same path in both commands and in the card.
 2. Read its README / AGENTS.md and add a card to `KATALOG.md`, using the template at the end of that file. Keep cards short and factual: write only what the repository says about itself.
 3. Commit `.gitmodules`, the submodule pointer and `KATALOG.md` together.
 

@@ -22,3 +22,15 @@
 	path = repolar/awesome-opus5-5-videos
 	url = https://github.com/yihui-dev/awesome-opus5-5-videos.git
 	shallow = true
+[submodule "repolar/blender/mixamo-llm-mocap"]
+	path = repolar/blender/mixamo-llm-mocap
+	url = https://github.com/squall01337/mixamo-llm-mocap.git
+	shallow = true
+[submodule "repolar/blender/freemocap"]
+	path = repolar/blender/freemocap
+	url = https://github.com/freemocap/freemocap.git
+	shallow = true
+[submodule "repolar/blender/rokoko-studio-live-blender"]
+	path = repolar/blender/rokoko-studio-live-blender
+	url = https://github.com/Rokoko/rokoko-studio-live-blender.git
+	shallow = true

@@ -78,6 +78,43 @@ Each card: what it does, when to use it, what it needs, where to start. Agents: 
 
 ---
 
+## Blender (3D animasyon ve hareket yakalama, `repolar/blender/` altında)
+
+Üçü bir zincir oluşturur: **hareketi bir videodan ya da kameradan yakala → Blender'daki karaktere aktar.** Blender ajanla yönetilecekse resmi **Blender MCP** eklentisi: https://www.blender.org/lab/mcp-server/
+
+### mixamo-llm-mocap
+- **Kaynak:** https://github.com/squall01337/mixamo-llm-mocap
+- **Klasör:** `repolar/blender/mixamo-llm-mocap`
+- **Ne yapar:** Sabit kamerayla çekilmiş **herhangi bir videoyu** (gerçek çekim ya da yapay zekayla üretilmiş video) bir Mixamo karakterinin temiz FK animasyonuna çevirir. Kıyafet ya da sensör yok, elle keyframe yok. Bir ya da iki kişi (ör. dövüş sahnesi). Bilekler ve omurga dönüşleri, ayak teması, parmaklar videodan okunur; kalite kontrol ve yan yana karşılaştırma videosu üretir. Baştan sona **yapay zeka ajanının çalıştırabileceği** şekilde yazılmış.
+- **Ne zaman:** "bu videodaki hareketi 3D karaktere aktar", kendi çekiminden ya da AI videodan animasyon, Mixamo karakteriyle kısa 3D sahne. / video to 3D animation, markerless mocap from a single video, retarget to Mixamo.
+- **Ne zaman değil:** canlı (gerçek zamanlı) yakalama (→ rokoko), çok kameralı ölçümlü yakalama (→ freemocap).
+- **İhtiyaç:** Blender 5.1+, **NVIDIA GPU ~8 GB VRAM** (RTX 4080'de geliştirilmiş), GVHMR poz tahmin modeli (ayrı repo, ~5 GB checkpoint), SMPL-X vücut modeli (ücretsiz araştırma kaydı ile), Mixamo karakteri (mixamo.com, FBX, T-poz; dağıtılamaz). Windows'ta denenmiş kurulum tarifi var.
+- **Başlangıç:** `README.md` → `docs/INSTALL.md` → `docs/PIPELINE.md`, `docs/PITFALLS.md`; AI video ile kaynak üretmek için `docs/PROMPTING.md`.
+- **Lisans:** kod MIT. SMPL-X ve GVHMR'nin kendi lisansları var (SMPL-X araştırma lisansı); ticari işte onlara bak.
+
+### freemocap
+- **Kaynak:** https://github.com/freemocap/freemocap · https://freemocap.org
+- **Klasör:** `repolar/blender/freemocap`
+- **Ne yapar:** Ücretsiz, açık kaynak, **araştırma düzeyinde hareket yakalama** sistemi. Sıradan webcam'lerle (bir ya da birkaç kamera) kıyafetsiz, işaretsiz tam vücut yakalama; arayüzlü uygulama, Blender'a aktarım.
+- **Ne zaman:** kendi hareketini kameralarla kaydedip 3D iskelete çevirmek, birden çok açıdan daha doğru ölçüm, eğitim / araştırma, biyomekanik.
+- **Ne zaman değil:** tek bir hazır videodan karakter animasyonu (→ mixamo-llm-mocap), Rokoko donanımıyla canlı akış (→ rokoko).
+- **İhtiyaç:** Python 3.9–3.11 (3.11 önerilir). Kurulum: `pip install freemocap[cuda]` (NVIDIA) ya da `pip install freemocap[cpu]` (GPU yoksa), sonra `freemocap` komutuyla arayüz açılır. Kaynak koddan kurulum `uv` ve Node.js ister. Proje kendini "geliştirme aşamasında" olarak tanımlıyor.
+- **Başlangıç:** `README.md` (QUICKSTART bölümü), `freemocap-docs/`.
+- **Lisans:** AGPL-3.0 (değiştirip dağıtırsan ya da ağ üzerinden sunarsan kaynak kodunu açman gerekir).
+
+### rokoko-studio-live-blender
+- **Kaynak:** https://github.com/Rokoko/rokoko-studio-live-blender
+- **Klasör:** `repolar/blender/rokoko-studio-live-blender`
+- **Ne yapar:** Rokoko'nun resmi Blender eklentisi. **Rokoko Studio'dan Blender'a gerçek zamanlı hareket verisi akışı**: tam vücut, yüz (52 blendshape), parmaklar (SmartGloves), kamera ve prop; 5 oyuncuya kadar. Blender'dan Studio'yu uzaktan kontrol, farklı karakter iskeletleri arasında retarget.
+- **Ne zaman:** Rokoko Studio ile kayıt ya da canlı yakalama yapılıyorsa; hazır animasyonu başka bir karakter iskeletine aktarmak (retarget) için de işe yarar.
+- **Ne zaman değil:** Rokoko Studio kullanılmıyorsa canlı akış kısmı çalışmaz (→ freemocap, mixamo-llm-mocap).
+- **İhtiyaç:** Blender 2.80+, Rokoko Studio 2.4.8+ (canlı akış için), ilk kurulumda internet. Karakter T-pozda olmalı.
+- **Kurulum:** repo zip'ini indir → Blender `Edit > Preferences > Add-ons > Install...` → "Rokoko Studio Live"ı aç → 3D görünümde `N` → **Rokoko** sekmesi.
+- **Başlangıç:** `README.md`; destek: https://support.rokoko.com
+- **Lisans:** LGPL-3.0.
+
+---
+
 ## Araçlar (submodule yok, kendi kendine kurulur)
 
 ### HyperFrames (HeyGen)
