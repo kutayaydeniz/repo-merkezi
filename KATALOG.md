@@ -66,6 +66,16 @@ Each card: what it does, when to use it, what it needs, where to start. Agents: 
 - **Kural:** hikâye, karakterler ve ses her zaman kendinin olmalı; referanslar sadece görünüm için.
 - **Lisans:** kod ve dokümanlar MIT. Referans kareler yalnızca stil çalışması için eklenmiş.
 
+### awesome-opus5-5-videos (prompt kütüphanesi, araç değil)
+- **Kaynak:** https://github.com/yihui-dev/awesome-opus5-5-videos · galeri (orijinal + yeniden yapım yan yana): https://skillry.dev/ai-videos/opus-5-5
+- **Klasör:** `repolar/awesome-opus5-5-videos`
+- **Ne yapar:** Claude Opus 5.5'e kodla (HTML, Canvas, SVG, Three.js, GLSL, GSAP) yazdırılmış viral videoların **703 prompt'u**; her biri yaratıcısının orijinal paylaşımına bağlı. Kategoriler: motion graphics 369, 3D sahne 117, açıklayıcı 116, oyun / etkileşimli 101. En sık teknikler: canvas, svg, threejs, shader, gsap; 15'i piksel art.
+- **Ne zaman:** fikir ve ilham; "şuna benzer bir video yap" için hazır prompt bulmak; yeni bir video için prompt yazmadan önce iyi örneklere bakmak. Bulunan prompt'u çalıştırmak için başka bir araç gerekir (HyperFrames, lemo-opuscar, pixelfx vb.).
+- **Ne zaman değil:** render ya da düzenleme; bu repoda çalışan kod yok, sadece prompt'lar.
+- **Ajan için arama:** `data/videos.json` (alanlar: `slug`, `category` = motion / 3d / explainer / interactive, `tech_tags`, `prompt`, `prompt_partial`, `post_url`). Örnek: `jq '.[] | select(.category=="explainer") | .prompt' data/videos.json`. Tek tek dosyalar: `prompts/<slug>.md`.
+- **Dikkat:** prompt'lar ve videolar yaratıcılarına ait; bazıları yalnızca kısmi prompt (`prompt_partial: true`). Bazı prompt'lar başkalarının markalı karakterlerini ya da dünyalarını anıyor: fikir olarak kullan, o karakterleri kopyalama.
+- **Lisans:** liste MIT; içerik yaratıcılarına ait.
+
 ---
 
 ## Araçlar (submodule yok, kendi kendine kurulur)

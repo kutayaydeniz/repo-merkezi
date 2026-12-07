@@ -18,3 +18,7 @@
 	path = repolar/claude-animated-shorts
 	url = https://github.com/mromidev/claude-animated-shorts.git
 	shallow = true
+[submodule "repolar/awesome-opus5-5-videos"]
+	path = repolar/awesome-opus5-5-videos
+	url = https://github.com/yihui-dev/awesome-opus5-5-videos.git
+	shallow = true
