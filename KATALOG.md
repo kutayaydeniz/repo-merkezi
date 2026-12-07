@@ -139,6 +139,41 @@ Each card: what it does, when to use it, what it needs, where to start. Agents: 
 
 ---
 
+## Temel araçlar (altyapı: diğer repolar bunlara dayanır)
+
+### FFmpeg
+- **Kaynak:** https://github.com/FFmpeg/FFmpeg · https://ffmpeg.org
+- **Ne yapar:** Video ve sesi dönüştürme, kesme, birleştirme, sıkıştırma, ses ayrıştırma, kare çıkarma, altyazı gömme. Neredeyse her video aracının altında çalışan motor.
+- **Ne zaman:** format çevirme (mov → mp4), video kesme, videodan ses ya da kare çıkarma, boyut küçültme, dikey (9:16) çevirme, ses seviyesi normalleştirme. Ayrıca **lemo-opuscar (7+ ister), HyperFrames, Remotion, video-shotcraft, claude-animated-shorts, pixelfx (MP4), whisper ve yt-dlp** için gereksinim.
+- **Kurulum (Windows):** `winget install Gyan.FFmpeg` → yeni terminalde `ffmpeg -version`. Kaynaktan derlemeye gerek yok; repo sadece kaynak kodu.
+- **Lisans:** LGPL-2.1+ (bazı derlemeler GPL bileşenleri içerir).
+
+### yt-dlp
+- **Kaynak:** https://github.com/yt-dlp/yt-dlp
+- **Ne yapar:** Binlerce siteden ses ve video indiren komut satırı aracı; en iyi kaliteyi otomatik seçer, format süzme, meta veri, eklenti desteği.
+- **Ne zaman:** referans ya da ilham videosunu yerelde incelemek, kendi yüklediğin bir videonun kopyasını almak, bir videodan sadece ses ya da altyazı almak.
+- **Dikkat:** başkasının videosunu indirmek platformun kurallarına ve telif hakkına takılabilir. Kendi içeriğin, izin verilen ya da serbest lisanslı içerik için kullan; indirilen videoyu kendi işinde yeniden yayımlama.
+- **Kurulum:** `winget install yt-dlp` ya da `pip install -U yt-dlp`. Video ve sesi birleştirmek için FFmpeg gerekir. Güncelleme: `yt-dlp -U`.
+- **Kullanım:** `yt-dlp <link>`; sadece ses: `yt-dlp -x --audio-format mp3 <link>`.
+- **Lisans:** Unlicense (kamu malı).
+
+### Whisper (OpenAI)
+- **Kaynak:** https://github.com/openai/whisper
+- **Ne yapar:** Konuşma tanıma: sesi ya da videoyu yazıya döker (Türkçe dahil çok dilli), İngilizceye çeviri, dil tespiti. Altyazı dosyası (srt, vtt) üretir. Farklı boyutlarda modeller: küçükler hızlı, büyükler daha doğru; `turbo` hızlıdır ama çeviri yapmaz.
+- **Ne zaman:** Reels / Shorts için altyazı, ders kaydı ya da podcast dökümü, video içinde aranacak metin, HyperFrames / video-shotcraft altyazıları için kelime zamanlaması.
+- **Kurulum:** Python + PyTorch + FFmpeg; `pip install -U openai-whisper`. NVIDIA GPU varsa çok hızlanır, CPU'da büyük modeller yavaştır.
+- **Kullanım:** `whisper video.mp4 --language Turkish --model turbo --output_format srt`.
+- **Lisans:** MIT.
+
+### GSAP (GreenSock)
+- **Kaynak:** https://github.com/greensock/GSAP · https://gsap.com
+- **Ne yapar:** Web için yüksek performanslı JavaScript animasyon kütüphanesi: CSS, SVG, canvas ve JavaScript'in eriştiği her şeyi canlandırır; zaman çizelgesi (timeline), ScrollTrigger gibi eklentiler.
+- **Ne zaman:** HTML ile yazılan her video ve animasyon: **HyperFrames kompozisyonlarının animasyon dili GSAP**, scenes.design sahneleri ve awesome-opus5-5-videos'taki prompt'ların çoğu GSAP kullanır. Ayrıca web sitesi, sunum ve artifact animasyonları.
+- **Kurulum:** `npm install gsap` ya da CDN (`https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js`). Bağımlılık yok.
+- **Lisans:** tüm eklentileri dahil tamamen ücretsiz (GSAP'ın kendi standart lisansı; ticari kullanım serbest).
+
+---
+
 ## Kart şablonu
 
 ```
