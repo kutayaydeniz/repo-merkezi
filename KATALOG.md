@@ -31,6 +31,18 @@ Each card: what it does, when to use it, what it needs, where to start. Agents: 
 - **Kullanım:** `manimgl <dosya>.py <SahneAdı> -w` (videoyu dosyaya yazar; `-s` son kareyi gösterir). 3Blue1Brown'un video kodları: https://github.com/3b1b/videos (eski videolar güncel sürümle uyumsuz olabilir).
 - **Lisans:** MIT.
 
+### pixelfx
+- **Kaynak:** https://github.com/patch-gg/pixelfx
+- **Klasör:** `repolar/pixelfx`
+- **Ne yapar:** 244 piksel art efekt ve animasyon; her biri küçük bir kod dosyası (`src/fx/<kategori>/<ad>.js`). Ateş, patlama, büyü, hava durumu, UI, toplanabilir eşyalar, canlılar, geçişler; 12 tam saldırı hareketi (karakter hazırlanır, vurur, isabette donar, toparlanır). Renk paleti değiştirilebilir, aynalanabilir.
+- **Çıktılar:** tarayıcı oyununda doğrudan kod (canvas, Phaser, PixiJS, Kaplay, three.js; bağımlılık yok), herhangi bir motor için sprite sheet (PNG + Aseprite tarzı JSON: Godot, Unity, GameMaker…), GIF ve MP4.
+- **Ne zaman:** piksel art efekt, oyun VFX'i, sprite sheet, retro/8-bit animasyon, kısa piksel geçiş ya da efekt klibi (sosyal medya, sunum). / pixel art effect, game VFX, sprite sheet, retro animation.
+- **Ne zaman değil:** gerçekçi ya da vektör animasyon, uzun hikâyeli film (→ lemo-opuscar), matematik anlatımı (→ manim).
+- **İhtiyaç:** Node 18+. MP4 çıktısı için büyük ihtimalle ffmpeg.
+- **Başlangıç:** ajanlar için `repolar/pixelfx/skills/pixelfx/SKILL.md` (reponun kendi Claude skill'i), sonra `README.md`; efekt listesi `docs/CATALOG.md`; yeni efekt yazma kuralları `docs/AUTHORING.md`; galeri: https://patch-gg.github.io/pixelfx/
+- **Kullanım:** `node tools/render.mjs fire/torch --gif` (ya da `--mp4`, `--sheet`); renk: `--opts '{"palette": ["#102","#215","#43a","#8cf","#cff","#fff"]}'`; yeni efekt: `node tools/new.mjs <kategori>/<ad>` → `render.mjs` → `check.mjs`.
+- **Lisans:** MIT (kod ve efektler, ticari kullanım dahil). İstisna: `gallery/fonts` içindeki Patch Pixel fontu MIT kapsamında değil (`NOTICE.md`).
+
 ---
 
 ## Araçlar (submodule yok, kendi kendine kurulur)

@@ -6,3 +6,7 @@
 	path = repolar/manim
 	url = https://github.com/3b1b/manim.git
 	shallow = true
+[submodule "repolar/pixelfx"]
+	path = repolar/pixelfx
+	url = https://github.com/patch-gg/pixelfx.git
+	shallow = true
