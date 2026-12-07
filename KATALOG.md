@@ -81,6 +81,15 @@ Each card: what it does, when to use it, what it needs, where to start. Agents: 
 - **Lisans:** Apache-2.0 (ticari kullanım dahil).
 - **İlgili:** https://scenes.design (HyperFrames için hazır sahne prompt'ları).
 
+### Remotion
+- **Kaynak:** https://github.com/remotion-dev/remotion · dokümantasyon https://www.remotion.dev/docs (1.200+ sayfa)
+- **Ne yapar:** React ile programatik video. Üç kullanım: ajanla (fikirden videoya), etkileşimli (Remotion Studio: tarayıcıda önizleme + timeline), kodla. Toplu render (Lambda, Vercel, kendi sunucun), tarayıcıda oynatıcı (Player), kendi video editörünü yapma (Editor Starter). Hazır şablonlar, geçişler, efektler, altyazı, ses efektleri, renk düzeltme.
+- **Ne zaman:** React/TypeScript ile video projesi; aynı şablondan çok sayıda video (veriyle kişiselleştirme); video-shotcraft ya da claude-animated-shorts projelerini açıp düzenlemek (ikisi de Remotion üzerine kurulu ve onu kendileri kurar).
+- **Ne zaman değil:** React istemeyen düz HTML video (→ HyperFrames), hazır stilli kısa film (→ lemo-opuscar).
+- **İhtiyaç:** Node.js. İlk render'da kendi başsız Chrome'unu indirir.
+- **Kullanım:** yeni proje `npx create-video@latest` → önizleme `npx remotion studio` → render `npx remotion render`. Ajan skill'leri: https://www.remotion.dev/docs/agents/skills (`npx skills add remotion-dev/skills`).
+- **Lisans (dikkat):** açık kaynak değil, "source-available". **Ücretsiz:** bireyler, en fazla 3 çalışanlı şirketler, kâr amacı gütmeyenler, deneme aşaması; ticari video üretimi dahil. Daha büyük kâr amaçlı şirketler için ücretli Company License gerekir. Remotion'dan türetilmiş bir aracı satmak, kiralamak ya da lisanslamak yasak. Remotion 5.0'da lisans biraz değişecek. Ayrıntı: https://github.com/remotion-dev/remotion/blob/main/LICENSE.md
+
 ---
 
 ## Kart şablonu
