@@ -54,6 +54,18 @@ Each card: what it does, when to use it, what it needs, where to start. Agents: 
 - **Başlangıç:** ajanlar için `repolar/video-shotcraft/SKILL.md` (çoğu Çince) → iş akışı `references/pipeline.md`; şablon `template/TEMPLATE.md`; çekim kartları `references/shots/`. İnsan için Türkçe README: `README_TR.md`. Galeri: https://vincentwei1021.github.io/video-shotcraft/
 - **Lisans:** Apache-2.0.
 
+### claude-animated-shorts (skill adı: `cartoon-3d-short`)
+- **Kaynak:** https://github.com/mromidev/claude-animated-shorts
+- **Klasör:** `repolar/claude-animated-shorts`
+- **Ne yapar:** 55–70 saniyelik **dikey animasyon hikâye shortları** üretir: renkli 3D bir dünyada mürekkep çizgili 2D karakterler, boyanmış kasaba, lens bulanıklığı, kayan kamera, seslendirme, sentezlenmiş marş müziği ve ses efektleri. Remotion içinde three.js ile kendi bilgisayarında render edilir; video üreten yapay zeka yok. Örnek film: "The Bridge That Fell for a Song" (67 sn, 1831 Broughton köprüsü).
+- **İçinde:** `SKILL.md` (tüm iş akışı, kurallar, düzeltmeler), `templates/bridge/` (örnek filmin tam kaynağı), `templates/audio/` (SFX, müzik, ducking ve ses seviyesi), `templates/scripts/` (still, karşılaştırma sayfası, kare kare kontrol), `references/` (20 viral shorttan ölçülmüş stil kitabı, 7 rapor, 38 referans kare).
+- **Ne zaman:** Reels / Shorts / TikTok için dikey, karakterli, anlatıcılı hikâye videosu; tarih ya da bilim hikâyesi; "çizgi film gibi 3D short". / vertical animated story short, cartoon history or science short.
+- **Ne zaman değil:** yatay ya da 7–15 sn'lik kısa klip (→ lemo-opuscar, pixelfx), ekran görüntüsüyle ürün tanıtımı (→ video-shotcraft), elle timeline düzenleme (→ HyperFrames Studio).
+- **İhtiyaç:** Remotion + `@remotion/three`, Node, Python 3, ffmpeg. `REMOTION_TMP`'yi geniş bir diske ayarla: her Remotion paketi `public/` klasörünü (~1,3 GB) geçici klasöre kopyalıyor. Seslendirme için bir TTS adımı var (`SKILL.md`).
+- **Başlangıç:** `repolar/claude-animated-shorts/SKILL.md` → `references/STYLE_BIBLE.md`. Claude Code skill olarak kurulum: klasörü `~/.claude/skills/cartoon-3d-short/` altına koy, sonra "Use the cartoon short skill and make a short about …".
+- **Kural:** hikâye, karakterler ve ses her zaman kendinin olmalı; referanslar sadece görünüm için.
+- **Lisans:** kod ve dokümanlar MIT. Referans kareler yalnızca stil çalışması için eklenmiş.
+
 ---
 
 ## Araçlar (submodule yok, kendi kendine kurulur)

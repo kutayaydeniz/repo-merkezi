@@ -14,3 +14,7 @@
 	path = repolar/video-shotcraft
 	url = https://github.com/Vincentwei1021/video-shotcraft.git
 	shallow = true
+[submodule "repolar/claude-animated-shorts"]
+	path = repolar/claude-animated-shorts
+	url = https://github.com/mromidev/claude-animated-shorts.git
+	shallow = true
