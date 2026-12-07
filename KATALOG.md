@@ -18,6 +18,19 @@ Each card: what it does, when to use it, what it needs, where to start. Agents: 
 - **Kurulum:** kütüphane kökünden `sh plugin/skills/lemo-opuscar/scripts/setup.sh deps`
 - **Çıktı yeri:** hub'ın dışında bir proje klasörü (asla `repolar/` içine değil).
 
+### manim (ManimGL, 3Blue1Brown sürümü)
+- **Kaynak:** https://github.com/3b1b/manim
+- **Klasör:** `repolar/manim`
+- **Ne yapar:** Python koduyla hassas, programatik animasyonlar üretir; açıklayıcı matematik videoları için tasarlanmış (3Blue1Brown videolarının motoru). Formül, grafik, geometri, vektör, adım adım dönüşüm animasyonları.
+- **Ne zaman:** matematik / mühendislik / algoritma anlatımı, formül ve grafik animasyonu, ders ya da sınav konusu açıklayan video. / math explainer, equation animation, graph, geometry, algorithm visualization.
+- **lemo-opuscar ile farkı:** manim = kesin, matematiksel, sade anlatım; lemo-opuscar = stilli, hikâyeli kısa film (müzik, seslendirme, sanat stili).
+- **Ne zaman değil:** Manim Community sürümü (`pip install manim`) isteniyorsa. İki sürüm ayrı; bu repo `manimgl` paketi, kurulum talimatları birbirine karışmamalı.
+- **İhtiyaç:** Python 3.10+, FFmpeg, OpenGL; LaTeX isteğe bağlı (formüller için; Windows'ta MiKTeX). Linux'ta Pango geliştirme başlıkları.
+- **Kurulum:** `pip install manimgl` (ya da repo içinde `pip install -e .`)
+- **Başlangıç:** `repolar/manim/README.md` → örnekler `example_scenes.py` → dokümantasyon https://3b1b.github.io/manim/
+- **Kullanım:** `manimgl <dosya>.py <SahneAdı> -w` (videoyu dosyaya yazar; `-s` son kareyi gösterir). 3Blue1Brown'un video kodları: https://github.com/3b1b/videos (eski videolar güncel sürümle uyumsuz olabilir).
+- **Lisans:** MIT.
+
 ---
 
 ## Araçlar (submodule yok, kendi kendine kurulur)

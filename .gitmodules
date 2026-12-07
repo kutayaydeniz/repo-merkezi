@@ -2,3 +2,7 @@
 	path = repolar/lemo-opuscar
 	url = https://github.com/lemomo-ai/lemo-opuscar.git
 	shallow = true
+[submodule "repolar/manim"]
+	path = repolar/manim
+	url = https://github.com/3b1b/manim.git
+	shallow = true
